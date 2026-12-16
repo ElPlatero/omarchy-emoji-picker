@@ -22,7 +22,7 @@ function parseRecent(raw, max) {
     for (var i = 0; i < data.length && out.length < max; i++) {
       var item = data[i]
       if (!item || typeof item.e !== "string" || item.e.length === 0 || item.e.length > 32) continue
-      out.push({ e: item.e, n: String(item.n || "").slice(0, 200), k: String(item.k || "").slice(0, 2000) })
+      out.push({ e: item.e, n: String(item.n || "").slice(0, 200), d: String(item.d || "").slice(0, 200), k: String(item.k || "").slice(0, 2000) })
     }
     return out
   } catch (e) {
@@ -35,7 +35,7 @@ function queryWords(query) {
 }
 
 function matches(item, words) {
-  var hay = String(item.k || "") + " " + String(item.n || "").toLowerCase() + " " + String(item.e || "")
+  var hay = String(item.k || "") + " " + String(item.n || "").toLowerCase() + " " + String(item.d || "").toLowerCase() + " " + String(item.e || "")
   for (var i = 0; i < words.length; i++)
     if (hay.indexOf(words[i]) < 0) return false
   return true
@@ -58,7 +58,7 @@ function search(groups, query, limit) {
 }
 
 function pushRecent(recent, item, max) {
-  var out = [{ e: item.e, n: item.n || "", k: item.k || "" }]
+  var out = [{ e: item.e, n: item.n || "", d: item.d || "", k: item.k || "" }]
   for (var i = 0; i < recent.length && out.length < max; i++)
     if (recent[i].e !== item.e) out.push(recent[i])
   return out

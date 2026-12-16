@@ -45,12 +45,19 @@ def cldr_words(ch):
                 break
     return words
 
-def display_name(ch, fallback):
+def display_name(ch, fallback, lang):
     for cand in (ch, strip_vs(ch)):
-        words = ann["de"].get(cand)
+        words = ann[lang].get(cand)
         if words:
             return words[0]
     return fallback.lower()
+
+
+def names(ch, fallback):
+    """English name as "n"; the German one as "d" when it differs."""
+    en = display_name(ch, fallback, "en")
+    de = display_name(ch, fallback, "de")
+    return {"n": en, "d": de} if de != en else {"n": en}
 
 ACCENTS_DE = {"diaeresis": "umlaut", "acute": "akut", "grave": "gravis", "cedilla": "cedille",
               "caron": "hatschek", "ring": "kringel", "tilde": "tilde", "circumflex": "zirkumflex",
@@ -133,7 +140,7 @@ for gid, ch, ver, name, cps in entries:
     if ver > max_version:
         continue
     k = keywords(name, cldr_words(ch), omarchy_kw.get(strip_vs(ch), ""))
-    item = {"e": ch, "n": display_name(ch, name), "k": k}
+    item = {"e": ch, **names(ch, name), "k": k}
     variants = tone_variants.get(tuple(c for c in cps if c != 0xFE0F), {})
     if len(variants) == 5 and all(v[1] <= max_version for v in variants.values()):
         item["t"] = [variants[i][0] for i in range(5)]
@@ -170,7 +177,7 @@ def symbol_item(cp):
     if unicodedata.category(ch).startswith("L"):
         words.append(ch.lower())
         words.extend(de for en, de in ACCENTS_DE.items() if en in name.lower())
-    return {"e": ch, "n": display_name(ch, name), "k": keywords(*words)}
+    return {"e": ch, **names(ch, name), "k": keywords(*words)}
 
 symbols = []
 for sid, icon, cps in SYMBOLS:

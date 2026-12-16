@@ -202,6 +202,13 @@ Item {
 
   // ---- Display -------------------------------------------------------------
 
+  // German name when the shell speaks German, else the English one.
+  function itemName(item) {
+    if (!item) return ""
+    if (item.d && String(Commons.I18n.language || "").indexOf("de") === 0) return item.d
+    return item.n || ""
+  }
+
   function displayChar(item) {
     if (!item) return ""
     if (root.skinTone > 0 && item.t && item.t.length === 5) return item.t[root.skinTone - 1]
@@ -315,7 +322,7 @@ Item {
   }
 
   function remember(item, chars) {
-    root.recent = Search.pushRecent(root.recent, { e: chars, n: item.n, k: item.k }, root.recentMax)
+    root.recent = Search.pushRecent(root.recent, { e: chars, n: item.n, d: item.d, k: item.k }, root.recentMax)
     if (root.recentReady) recentFile.setText(JSON.stringify(root.recent) + "\n")
   }
 
@@ -1048,7 +1055,7 @@ Item {
             text: root.statusMessage
               ? root.statusMessage
               : root.selectedItem && root.selectedItem.n
-              ? root.selectedItem.n
+              ? root.itemName(root.selectedItem)
               : (root.tabId === "recent" ? strings.t("tab.recent") : root.categoryName(root.tabId, root.groups[root.currentCategory]))
           }
 

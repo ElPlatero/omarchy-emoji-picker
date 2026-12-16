@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "elplatero.emojis",
+  "name": "Emoji Picker",
+  "version": "1.0.0",
+  "author": "ElPlatero",
+  "description": "Tabbed emoji, symbol and Nerd Font icon picker with skin tones, collect mode and clipboard mode",
+  "kinds": [
+    "overlay"
+  ],
+  "entryPoints": {
+    "overlay": "Emojis.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.emojis"
+  }
+}
